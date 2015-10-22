@@ -1,11 +1,13 @@
 Purpose
-> The ALGORITHM class contains implementations of 
+> The ALGORITHM class contains implementations of findMin/Max, count occurrences, linear search  
 
-    import javax.swing.JOptionPane;
 
-    public class ALGORITHM
 
-    private DATA[] dataList;
+    import javax.swing.JOptionPane;  // include library to display user interface
+
+    public class ALGORITHM  {        // start of class
+
+    private DATA[] dataList;         // array for DATA objects
 
 ### constructor  
 
@@ -28,6 +30,10 @@ Purpose
         }
         System.out.println();
     }
+
+* `for (int i=0; i<200; i++) {..}` Uses a fixed loop to repeat for each element in the array
+* `dataList[i] = new DATA();` Creates a new object instance of DATA class and store in array at position index i
+* `System.out.print(dataList[i].getData());` display the new letter for the user to help with search
 
 ### findMinData  
 
@@ -78,12 +84,16 @@ Purpose
 
 ### enterChar  
 
+> function used by search to allow the user to choose search target
+
     private char enterChar() {
         char userChar = JOptionPane.showInputDialog("Enter character").charAt(0);
         return userChar;
     }
 
 ### searchA  
+
+> basic search, examines every element, uses a flag to record a find, check the flag at the end to decide which message to display.  
 
     public void searchA() {
         // ask the user to key in a target character
@@ -111,6 +121,8 @@ Purpose
 
 ### searchB  
 
+> This version will display the position every time the target appears, also uses the flag so that a suitable message is displayed if the target is not in the list.  
+
     public void searchB() {
 
         char target = enterChar();
@@ -137,11 +149,13 @@ Purpose
 
 ### searchC  
 
+> This version stops the search as soon as the target is found. A conditional loop is used. A complex condition checks how many elements have been examined and whether the target has been found.  
+
     public void searchC() {
-        char target = enterChar();
-        boolean found = false;
-        int index = 0;
-        int listLimit = dataList.length;
+        char target = enterChar();         // call the data entry function, store the result
+        boolean found = false;             // initialise found flag
+        int index = 0;                     // initialise array index
+        int listLimit = dataList.length;   // calculate the length of the array
 
         long startTime = System.nanoTime();
 
@@ -150,7 +164,8 @@ Purpose
                 found = true;
                 System.out.println("Found " + target +" at " + index);
             }
-            index++;
+            index++;                       // increment the index
+                // complex condition: not reached end of array AND target not found
         } while ((index<listLimit) && (found != true));
 
         if (!found) {
@@ -160,4 +175,8 @@ Purpose
         long estimatedTime = System.nanoTime() - startTime;
         System.out.println("Time " + estimatedTime);
     }
-}
+
+* `int index = 0;` the index must be coded explicitly in a conditional loop.  
+* `int listLimit = dataList.length;` alternative to "hard coding" `listLimit = 200;`  
+* `do {...} while ((index<listLimit) && (found != true));` condition may go at the start or the end of the loop, the condition continues repeating as long as not yet reached the end AND target not found.  
+* `index++;`  the index is explicitly incremented in a conditional loop.  
