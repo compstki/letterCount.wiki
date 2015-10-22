@@ -1,20 +1,24 @@
 Purpose
 > The ALGORITHM class contains implementations of 
+
     import javax.swing.JOptionPane;
 
     public class ALGORITHM
 
     private DATA[] dataList;
 
-### constructor
+### constructor  
+
     public ALGORITHM()
     {
         // set the size of the array
         dataList = new DATA[200];
     }
 
-### setUpDataList
-> populate the array with DATA objects
+### setUpDataList  
+
+> populate the array with DATA objects  
+
     public void setUpDataList()
     {
         for (int i=0; i<200; i++) {
@@ -25,8 +29,10 @@ Purpose
         System.out.println();
     }
 
-### findMinData
-> standard algorithm to find smallest value, tracking position of value
+### findMinData  
+
+> standard algorithm to find smallest value, tracking position of value  
+
     public void findMinData()
     {
         // choose position of first value
@@ -48,7 +54,8 @@ Purpose
         System.out.println();
     }
 
-### countValue
+### countValue  
+
     public void countValue() {
         // set the count to start at 0
         int count = 0;
@@ -69,13 +76,15 @@ Purpose
         System.out.println("Total is : " + count);
     }
 
-### enterChar
+### enterChar  
+
     private char enterChar() {
         char userChar = JOptionPane.showInputDialog("Enter character").charAt(0);
         return userChar;
     }
 
-### searchA
+### searchA  
+
     public void searchA() {
         // ask the user to key in a target character
         char target = enterChar();
@@ -100,7 +109,8 @@ Purpose
         }
     }
 
-### searchB
+### searchB  
+
     public void searchB() {
 
         char target = enterChar();
@@ -125,7 +135,8 @@ Purpose
 
     }
 
-### searchC
+### searchC  
+
     public void searchC() {
         char target = enterChar();
         boolean found = false;
